@@ -1,0 +1,8 @@
+.git
+.venv
+__pycache__
+notebooks
+*.ipynb
+generate_charts.py
+pyproject.toml
+uv.lock
