@@ -1,0 +1,200 @@
+/* Claude-inspired dark theme for Streamlit */
+
+:root {
+    --bg-main: #212121;
+    --bg-sidebar: #171717;
+    --bg-surface: #2a2a28;
+    --bg-surface-hover: #32322f;
+    --border-subtle: #383835;
+    --text-primary: #ecebe4;
+    --text-muted: #9e9d96;
+    --accent: #d97757;
+    --accent-hover: #e28567;
+}
+
+/* Global app background & typography */
+.stApp {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Centered Claude-like content column */
+.block-container {
+    max-width: 780px;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* Vertically center the Prompt detection page (only page with a textarea) */
+.block-container:has(textarea) {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 0;
+}
+
+/* Hide default Streamlit chrome */
+#MainMenu, footer {
+    visibility: hidden;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* Headings: serif main title like Claude's greeting */
+h1 {
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-weight: 400 !important;
+    font-size: 2.35rem !important;
+    letter-spacing: -0.02em;
+    color: var(--text-primary) !important;
+    text-align: center !important;
+    margin-bottom: 1.25rem !important;
+}
+
+h2, h3 {
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid #2a2a28;
+}
+
+section[data-testid="stSidebar"] h1 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 0.75rem !important;
+}
+
+/* Sidebar navigation buttons */
+section[data-testid="stSidebar"] .stButton > button {
+    background-color: transparent !important;
+    color: var(--text-muted) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    padding: 0.5rem 0.75rem !important;
+    font-weight: 400 !important;
+    font-size: 0.94rem !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #242422 !important;
+    color: var(--text-primary) !important;
+}
+
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+    background-color: #2b2b28 !important;
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+}
+
+/* Claude-style prompt chatbox */
+.stTextArea textarea,
+.stTextInput input {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 16px !important;
+    padding: 0.95rem 1.1rem !important;
+    font-size: 0.98rem !important;
+    line-height: 1.5 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stTextArea textarea::placeholder,
+.stTextInput input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.stTextArea textarea:focus,
+.stTextInput input:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 1px var(--accent), 0 6px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: var(--accent) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 1.25rem !important;
+    font-weight: 500 !important;
+    font-size: 0.92rem !important;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.stButton > button:hover {
+    background-color: var(--accent-hover) !important;
+}
+
+.stButton > button:active {
+    transform: scale(0.98);
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--text-muted) !important;
+    background: transparent !important;
+    font-weight: 500;
+    padding: 0.5rem 0.25rem;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--text-primary) !important;
+    border-bottom: 2px solid var(--accent) !important;
+}
+
+/* Metric cards & dataframes */
+div[data-testid="stMetric"] {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--text-muted) !important;
+    font-size: 0.82rem !important;
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--text-primary) !important;
+}
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Alerts (Safe / Injection / Warning) */
+div[data-testid="stAlert"] {
+    border-radius: 12px !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+/* Saved chart images */
+div[data-testid="stImage"] img {
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background-color: #ffffff;
+    padding: 0.35rem;
+}

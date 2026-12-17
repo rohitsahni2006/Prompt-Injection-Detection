@@ -4,7 +4,7 @@ import joblib
 
 app = FastAPI()
 
-model = joblib.load("models/linear_svc_c010.joblib")
+model = joblib.load("models/caliberated_svc.joblib")
 vectorizer = joblib.load("models/compact_vec.joblib")
 
 
@@ -15,5 +15,10 @@ def clean_text(text: str) -> str:
 @app.get("/predict")
 def predict(prompt: str):
     text = vectorizer.transform([clean_text(prompt)])
-    pred = model.predict(text)
-    return int(pred[0])
+    probs = model.predict_proba(text)[0]
+    pred = int(probs[1] >= 0.5)
+    return {
+        "label": pred,
+        "benign_prob": float(probs[0]),
+        "injection_prob": float(probs[1]),
+    }

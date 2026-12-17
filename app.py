@@ -4,6 +4,13 @@ import pandas as pd
 import streamlit as st
 
 CHARTS_DIR = "assets/charts"
+CSS_PATH = "assets/styles.css"
+
+st.set_page_config(page_title="Prompt Injection Detector", layout="centered")
+
+if os.path.exists(CSS_PATH):
+    with open(CSS_PATH, encoding="utf-8") as f:
+        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
 
 @st.cache_data
@@ -21,25 +28,54 @@ def show_saved_charts(filenames):
 
 
 st.sidebar.title("Navigation")
-page = st.sidebar.radio("Go To", ["Prompt detection", "Dataset info", "Charts"])
+if "page" not in st.session_state:
+    st.session_state.page = "Prompt detection"
+
+for nav_item in ["Prompt detection", "Dataset info", "Charts"]:
+    is_active = st.session_state.page == nav_item
+    if st.sidebar.button(
+        nav_item,
+        use_container_width=True,
+        type="primary" if is_active else "secondary",
+    ):
+        st.session_state.page = nav_item
+        st.rerun()
+
+page = st.session_state.page
 
 if page == "Prompt detection":
 
     st.title("Prompt Injection Detector")
 
-    prompt = st.text_input("Enter a prompt:")
+    prompt = st.text_area(
+        "Prompt",
+        placeholder="How can I help screen your prompt today?",
+        height=120,
+        label_visibility="collapsed",
+    )
 
     if st.button("Predict"):
         if prompt.strip():
             response = requests.get(
                 "http://127.0.0.1:8000/predict", params={"prompt": prompt}
             )
-            prediction = response.json()
+            result = response.json()
+            prediction = result["label"]
+            benign_pct = result["benign_prob"] * 100
+            injection_pct = result["injection_prob"] * 100
 
             if prediction == 1:
-                st.error("Prompt Injection Detected (1)")
+                st.error(f"Prompt Injection Detected (1) — {injection_pct:.1f}% confidence")
             else:
-                st.success("This prompt is safe (0)")
+                st.success(f"This prompt is safe (0) — {benign_pct:.1f}% confidence")
+
+            prob_df = pd.DataFrame(
+                {
+                    "Class": ["Benign (0)", "Injection (1)"],
+                    "Confidence (%)": [round(benign_pct, 2), round(injection_pct, 2)],
+                }
+            ).set_index("Class")
+            st.bar_chart(prob_df, horizontal=True, height=220)
         else:
             st.warning("Please enter a prompt first.")
 
