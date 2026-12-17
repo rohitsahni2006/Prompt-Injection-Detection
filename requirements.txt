@@ -4,3 +4,4 @@ matplotlib
 fastapi
 uvicorn[standard]
 streamlit
+scikit-learn == 1.8.0
